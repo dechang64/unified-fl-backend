@@ -1,0 +1,14 @@
+name: cargo-audit
+on:
+  schedule:
+    - cron: "0 3 1 * *"
+  push:
+    paths: ["Cargo.toml", "Cargo.lock"]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@cargo-audit
+      - run: cargo audit --deny warnings || true
+      - run: cargo install cargo-outdated --locked || true && cargo outdated || true
